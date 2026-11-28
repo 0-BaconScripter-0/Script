@@ -1,39 +1,74 @@
 local buttonpressed = false
+local buttonpressed1 = false
 local TweenService = game:GetService("TweenService")
 local function tween(cframe)
     local tween = TweenService:Create(game.Players.LocalPlayer.Character.HumanoidRootPart, TweenInfo.new(0.5, Enum.EasingStyle.Linear), {CFrame = cframe})
     tween:Play()
     tween.Completed:Wait()
 end
-
+ 
 local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/0-BaconScripter-0/Mobile-Support-For-UI-Library/refs/heads/main/Unnamed.lua"))()
 local Window = Library:CreateWindow("The Great Build")
-
+ 
 Window:AddButton({text = "Finish Time Trial", callback = function()
     if not buttonpressed then
-        buttonpressed = true
-        game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-178.144455, 5303.49707, -393.001007, -0.335261911, -1.08685029e-07, 0.942124963, -3.73782392e-08, 1, 1.0206027e-07, -0.942124963, -9.98053085e-10, -0.335261911)
-        task.wait(2)
-        tween(CFrame.new(-91.6728516, 5326.07373, -389.074799, -0.135272026, 6.31421742e-08, 0.990808487, 1.15736945e-07, 1, -4.79267186e-08, -0.990808487, 1.08190008e-07, -0.135272026))
-        tween(CFrame.new(18.647583, 5341.28125, -427.648407, -0.369280607, 8.39969374e-08, 0.929317951, 1.13929701e-07, 1, -4.51136373e-08, -0.929317951, 8.92173233e-08, -0.369280607))
-        tween(CFrame.new(67.5818405, 5393.74951, -535.458069, -0.735635877, 9.36151636e-08, 0.677377164, 1.09110756e-08, 1, -1.26352916e-07, -0.677377164, -8.5558824e-08, -0.735635877))
-        tween(CFrame.new(33.2479897, 5423.04346, -668.19342, -0.995626867, -3.34758141e-08, 0.0934188813, -2.53929109e-08, 1, 8.77119319e-08, -0.0934188813, 8.49561772e-08, -0.995626867))
-        tween(CFrame.new(-84.8393936, 5391.00049, -726.652405, -0.983921826, 1.91434579e-09, -0.178599522, 6.31893426e-10, 1, 7.23748794e-09, 0.178599522, 7.00826686e-09, -0.983921826))
-        tween(CFrame.new(-255.602554, 5346.72461, -742.657776, -0.343209058, 1.44152608e-07, -0.939259052, 1.23733743e-08, 1, 1.48953546e-07, 0.939259052, 3.95003994e-08, -0.343209058))
-        tween(CFrame.new(-458.51889, 5359.67188, -738.88623, -0.640799761, 8.64788685e-09, -0.767708063, 9.25504284e-10, 1, 1.04920401e-08, 0.767708063, 6.01277961e-09, -0.640799761))
-        tween(CFrame.new(-593.004944, 5393.73975, -728.91803, -0.684932172, -6.77166838e-08, -0.72860682, 4.25670308e-08, 1, -1.32955392e-07, 0.72860682, -1.22080067e-07, -0.684932172))
-        tween(CFrame.new(-746.809021, 5410.49219, -741.253296, -0.52563411, -6.77169822e-08, -0.85071075, 7.3450368e-10, 1, -8.00543134e-08, 0.85071075, -4.27041265e-08, -0.52563411))
-        tween(CFrame.new(-855.05304, 5431.17725, -682.271118, -0.642882586, -2.13620552e-10, -0.765964746, 8.9976209e-13, 1, -2.79646029e-10, 0.765964746, -1.80468751e-10, -0.642882586))
-        tween(CFrame.new(-897.18158, 5440.53271, -543.184814, 0.601807773, -1.3197643e-08, -0.798640966, -6.27345065e-09, 1, -2.1252422e-08, 0.798640966, 1.78001081e-08, 0.601807773))
-        tween(CFrame.new(-879.301392, 5413.72412, -401.378448, 0.716653824, 2.98820773e-08, -0.697429061, 1.80869133e-08, 1, 6.14315283e-08, 0.697429061, -5.66394789e-08, 0.716653824))
-        tween(CFrame.new(-772.844055, 5373.95166, -272.667847, 0.998215318, 9.98710306e-08, 0.0597171187, -1.02686457e-07, 1, 4.40772752e-08, -0.0597171187, -5.01307511e-08, 0.998215318))
-        tween(CFrame.new(-515.085022, 5315.41357, -283.997284, 0.607560694, 7.24349078e-08, 0.794273257, -3.96722477e-09, 1, -8.81618263e-08, -0.794273257, 5.04125985e-08, 0.607560694))
-        tween(CFrame.new(-394.584045, 5286.26904, -278.499146, 0.992783189, 2.25635706e-08, 0.119922943, -3.81660641e-08, 1, 1.27807539e-07, -0.119922943, -1.31462173e-07, 0.992783189))
-        task.wait(0.5)
-        buttonpressed = false
-    else
-        game.StarterGui:SetCore("SendNotification", {Title = "Notification", Duration = 3, Text = "better wait for the script to finish" })
-    end
+        if not buttonpressed1 then
+            buttonpressed = true
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-178.144455, 5303.49707, -393.001007, -0.335261911, -1.08685029e-07, 0.942124963, -3.73782392e-08, 1, 1.0206027e-07, -0.942124963, -9.98053085e-10, -0.335261911)
+            task.wait(2)
+            tween(CFrame.new(-91.6728516, 5326.07373, -389.074799, -0.135272026, 6.31421742e-08, 0.990808487, 1.15736945e-07, 1, -4.79267186e-08, -0.990808487, 1.08190008e-07, -0.135272026))
+            tween(CFrame.new(18.647583, 5341.28125, -427.648407, -0.369280607, 8.39969374e-08, 0.929317951, 1.13929701e-07, 1, -4.51136373e-08, -0.929317951, 8.92173233e-08, -0.369280607))
+            tween(CFrame.new(67.5818405, 5393.74951, -535.458069, -0.735635877, 9.36151636e-08, 0.677377164, 1.09110756e-08, 1, -1.26352916e-07, -0.677377164, -8.5558824e-08, -0.735635877))
+            tween(CFrame.new(33.2479897, 5423.04346, -668.19342, -0.995626867, -3.34758141e-08, 0.0934188813, -2.53929109e-08, 1, 8.77119319e-08, -0.0934188813, 8.49561772e-08, -0.995626867))
+            tween(CFrame.new(-84.8393936, 5391.00049, -726.652405, -0.983921826, 1.91434579e-09, -0.178599522, 6.31893426e-10, 1, 7.23748794e-09, 0.178599522, 7.00826686e-09, -0.983921826))
+            tween(CFrame.new(-255.602554, 5346.72461, -742.657776, -0.343209058, 1.44152608e-07, -0.939259052, 1.23733743e-08, 1, 1.48953546e-07, 0.939259052, 3.95003994e-08, -0.343209058))
+            tween(CFrame.new(-458.51889, 5359.67188, -738.88623, -0.640799761, 8.64788685e-09, -0.767708063, 9.25504284e-10, 1, 1.04920401e-08, 0.767708063, 6.01277961e-09, -0.640799761))
+            tween(CFrame.new(-593.004944, 5393.73975, -728.91803, -0.684932172, -6.77166838e-08, -0.72860682, 4.25670308e-08, 1, -1.32955392e-07, 0.72860682, -1.22080067e-07, -0.684932172))
+            tween(CFrame.new(-746.809021, 5410.49219, -741.253296, -0.52563411, -6.77169822e-08, -0.85071075, 7.3450368e-10, 1, -8.00543134e-08, 0.85071075, -4.27041265e-08, -0.52563411))
+            tween(CFrame.new(-855.05304, 5431.17725, -682.271118, -0.642882586, -2.13620552e-10, -0.765964746, 8.9976209e-13, 1, -2.79646029e-10, 0.765964746, -1.80468751e-10, -0.642882586))
+            tween(CFrame.new(-897.18158, 5440.53271, -543.184814, 0.601807773, -1.3197643e-08, -0.798640966, -6.27345065e-09, 1, -2.1252422e-08, 0.798640966, 1.78001081e-08, 0.601807773))
+            tween(CFrame.new(-879.301392, 5413.72412, -401.378448, 0.716653824, 2.98820773e-08, -0.697429061, 1.80869133e-08, 1, 6.14315283e-08, 0.697429061, -5.66394789e-08, 0.716653824))
+            tween(CFrame.new(-772.844055, 5373.95166, -272.667847, 0.998215318, 9.98710306e-08, 0.0597171187, -1.02686457e-07, 1, 4.40772752e-08, -0.0597171187, -5.01307511e-08, 0.998215318))
+            tween(CFrame.new(-515.085022, 5315.41357, -283.997284, 0.607560694, 7.24349078e-08, 0.794273257, -3.96722477e-09, 1, -8.81618263e-08, -0.794273257, 5.04125985e-08, 0.607560694))
+            tween(CFrame.new(-394.584045, 5286.26904, -278.499146, 0.992783189, 2.25635706e-08, 0.119922943, -3.81660641e-08, 1, 1.27807539e-07, -0.119922943, -1.31462173e-07, 0.992783189))
+            task.wait(0.5)
+            buttonpressed = false
+        else
+            game.StarterGui:SetCore("SendNotification", {Title = "Notification", Duration = 3, Text = "another feature are running, please wait" })
+        end
+        else
+            game.StarterGui:SetCore("SendNotification", {Title = "Notification", Duration = 3, Text = "better wait for the script to finish" })
+        end
 end})
-
+ 
+Window:AddButton({text = "Find Trophies", callback = function()
+    if not buttonpressed1 then
+        if not buttonpressed then
+            buttonpressed1 = true
+            for i,v in pairs(workspace.ActivitiesTest.ScavengerHunt:GetChildren()) do
+                if v.Name == "Model" then
+                    game.Players.LocalPlayer.Character:PivotTo(v:GetPivot())
+                    local startTime = os.clock()
+                    while os.clock() - startTime < 5 do
+                        local trophy = v:FindFirstChild("Trophy")
+                        if trophy then
+                            local prompt = trophy:FindFirstChild("ScavengerPrompt")
+                            if prompt then
+                                fireproximityprompt(prompt)
+                            end
+                        end
+                        task.wait()
+                    end
+                    task.wait(1)
+                end
+            end
+            buttonpressed1 = false
+        else
+            game.StarterGui:SetCore("SendNotification", {Title = "Notification", Duration = 3, Text = "another feature are running, please wait" })
+        end
+        else
+            game.StarterGui:SetCore("SendNotification", {Title = "Notification", Duration = 3, Text = "better wait for the script to finish" })
+        end
+end})
+ 
 Library:Init()
