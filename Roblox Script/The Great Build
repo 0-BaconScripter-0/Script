@@ -51,8 +51,10 @@ Window:AddButton({text = "Find Trophies", callback = function()
             end
                 if v.Name == "Model" then
                     game.Players.LocalPlayer.Character:PivotTo(v:GetPivot())
+                    task.wait(0.2)
+                    game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = true
                     local startTime = os.clock()
-                    while os.clock() - startTime < 5 do
+                    while os.clock() - startTime < 3.5 do
                         local trophy = v:FindFirstChild("Trophy")
                         if trophy then
                             local prompt = trophy:FindFirstChild("ScavengerPrompt")
@@ -62,7 +64,8 @@ Window:AddButton({text = "Find Trophies", callback = function()
                         end
                         task.wait()
                     end
-                    task.wait(1)
+                    game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = false
+                    task.wait(0.5)
                 end
             end
             buttonpressed1 = false
@@ -74,5 +77,7 @@ Window:AddButton({text = "Find Trophies", callback = function()
         game.StarterGui:SetCore("SendNotification", {Title = "Notification", Duration = 3, Text = "stopped the feature, you can run it again" })
     end
 end})
+
+Window:AddLabel({text = "Credits: BaconScripter"})
  
 Library:Init()
