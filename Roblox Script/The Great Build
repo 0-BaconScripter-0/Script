@@ -51,10 +51,10 @@ Window:AddButton({text = "Find Trophies", callback = function()
             end
                 if v.Name == "Model" then
                     game.Players.LocalPlayer.Character:PivotTo(v:GetPivot())
-                    task.wait(0.2)
+                    task.wait(0.3)
                     game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = true
                     local startTime = os.clock()
-                    while os.clock() - startTime < 3.5 do
+                    while os.clock() - startTime < 3 do
                         local trophy = v:FindFirstChild("Trophy")
                         if trophy then
                             local prompt = trophy:FindFirstChild("ScavengerPrompt")
