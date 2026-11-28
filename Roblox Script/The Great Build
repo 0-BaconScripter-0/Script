@@ -36,9 +36,9 @@ Window:AddButton({text = "Finish Time Trial", callback = function()
         else
             game.StarterGui:SetCore("SendNotification", {Title = "Notification", Duration = 3, Text = "another feature are running, please wait" })
         end
-        else
-            game.StarterGui:SetCore("SendNotification", {Title = "Notification", Duration = 3, Text = "better wait for the script to finish" })
-        end
+    else
+        game.StarterGui:SetCore("SendNotification", {Title = "Notification", Duration = 3, Text = "better wait for the script to finish" })
+    end
 end})
  
 Window:AddButton({text = "Find Trophies", callback = function()
@@ -46,6 +46,9 @@ Window:AddButton({text = "Find Trophies", callback = function()
         if not buttonpressed then
             buttonpressed1 = true
             for i,v in pairs(workspace.ActivitiesTest.ScavengerHunt:GetChildren()) do
+            if not buttonpressed1 then
+                break
+            end
                 if v.Name == "Model" then
                     game.Players.LocalPlayer.Character:PivotTo(v:GetPivot())
                     local startTime = os.clock()
@@ -66,9 +69,10 @@ Window:AddButton({text = "Find Trophies", callback = function()
         else
             game.StarterGui:SetCore("SendNotification", {Title = "Notification", Duration = 3, Text = "another feature are running, please wait" })
         end
-        else
-            game.StarterGui:SetCore("SendNotification", {Title = "Notification", Duration = 3, Text = "better wait for the script to finish" })
-        end
+    else
+        buttonpressed1 = false
+        game.StarterGui:SetCore("SendNotification", {Title = "Notification", Duration = 3, Text = "stopped the feature, you can run it again" })
+    end
 end})
  
 Library:Init()
